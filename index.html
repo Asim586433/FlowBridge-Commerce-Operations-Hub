@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlowBridge Commerce Operations Hub</title>
     <style>
-        /* CSS Variables for themes and design tokens */
         :root {
             --bg-color: #f8f9fc;
             --card-bg: #ffffff;
@@ -34,29 +33,14 @@
             --shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: var(--font-family);
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* Typography & utilities */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.3s, color 0.3s; height: 100vh; overflow: hidden; }
+        
         h1, h2, h3, h4 { font-weight: 600; }
-        .muted { color: var(--text-muted); }
         .hidden { display: none !important; }
         .flex { display: flex; }
         .center { align-items: center; }
         .between { justify-content: space-between; }
-        .wrap { flex-wrap: wrap; }
         .gap-2 { gap: 16px; }
         .mb-16 { margin-bottom: 16px; }
         .mt-16 { margin-top: 16px; }
@@ -65,52 +49,15 @@
         .bold { font-weight: 600; }
         .cursor-pointer { cursor: pointer; }
         .text-sm { font-size: 13px; }
-        .capitalize { text-transform: capitalize; }
 
-        /* Table styles */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: var(--card-bg);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-        th, td {
-            text-align: left;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        th {
-            background-color: var(--bg-color);
-            font-weight: 600;
-            color: var(--text-muted);
-            font-size: 12px;
-            text-transform: uppercase;
-        }
+        table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--bg-color); font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
         tbody tr:hover { background-color: rgba(0,0,0,0.02); }
 
-        /* Buttons */
-        .btn {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .btn { background: var(--primary-color); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
         .btn:hover { background: var(--primary-hover); }
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-        }
+        .btn-secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); }
         .btn-secondary:hover { background: var(--bg-color); }
         .btn-danger { background: var(--danger-color); }
         .btn-danger:hover { background: #c0392b; }
@@ -118,234 +65,89 @@
         .btn-sm { padding: 6px 12px; font-size: 12px; }
         .btn-icon { padding: 8px; border-radius: 8px; }
 
-        /* Inputs */
-        input, select, textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-size: 14px;
-        }
-        input:focus, select:focus, textarea:focus {
-            outline: 2px solid var(--primary-color);
-            border-color: transparent;
-        }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-color); font-size: 14px; }
+        input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary-color); border-color: transparent; }
 
-        /* Cards */
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 20px;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            background: var(--nav-bg);
-            color: var(--nav-text);
-            width: var(--sidebar-width);
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: width 0.3s, transform 0.3s;
-            position: fixed;
-            left: 0;
-            top: 0;
-            z-index: 100;
-        }
-        .sidebar-collapsed .sidebar {
-            transform: translateX(-100%);
-        }
-        .sidebar .logo {
-            padding: 20px;
-            font-size: 24px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
+        .sidebar { background: var(--nav-bg); color: var(--nav-text); width: var(--sidebar-width); height: 100vh; display: flex; flex-direction: column; transition: width 0.3s, transform 0.3s; position: fixed; left: 0; top: 0; z-index: 100; }
+        .sidebar-collapsed .sidebar { transform: translateX(-100%); }
+        .sidebar .logo { padding: 20px; font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .sidebar .logo span { color: var(--primary-color); }
-        .nav-menu {
-            padding: 20px 0;
-            overflow-y: auto;
-            flex: 1;
-        }
-        .nav-item {
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            cursor: pointer;
-            transition: background 0.2s;
-            color: var(--nav-text);
-            text-decoration: none;
-            font-size: 15px;
-        }
-        .nav-item:hover, .nav-item.active {
-            background: rgba(255,255,255,0.1);
-            color: white;
-        }
+        .nav-menu { padding: 20px 0; overflow-y: auto; flex: 1; }
+        .nav-item { padding: 12px 20px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: background 0.2s; color: var(--nav-text); text-decoration: none; font-size: 15px; }
+        .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: white; }
         .nav-item svg { flex-shrink: 0; }
         .nav-item .label { flex: 1; }
 
-        /* Main Area */
-        .main-area {
-            margin-left: var(--sidebar-width);
-            transition: margin-left 0.3s;
-            height: 100vh;
-            overflow-y: auto;
-            padding: 24px;
-        }
+        .main-area { margin-left: var(--sidebar-width); transition: margin-left 0.3s; height: 100vh; overflow-y: auto; padding: 24px; }
         .sidebar-collapsed .main-area { margin-left: 0; }
 
-        /* Topbar */
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 24px;
-        }
+        .topbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); margin-bottom: 24px; }
         .topbar h1 { font-size: 24px; }
-        .topbar-right { display: flex; align-items: center; gap: 16px; }
+        .topbar-right { display: flex; align-items: center; gap: 16px; position: relative; }
 
-        /* Common components */
-        .stat-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: var(--shadow);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .stat-card .icon-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            background: rgba(74, 108, 247, 0.1);
-            color: var(--primary-color);
-        }
+        .stat-card { background: var(--card-bg); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; }
+        .stat-card .icon-circle { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(74, 108, 247, 0.1); color: var(--primary-color); }
         .stat-card .stat-value { font-size: 28px; font-weight: 700; }
         .stat-card .stat-label { font-size: 14px; color: var(--text-muted); }
 
-        .status-badge {
-            padding: 4px 8px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            display: inline-block;
-            text-align: center;
-        }
+        .status-badge { padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; text-align: center; }
         .status-green { background: #d4edda; color: #155724; }
         .status-orange { background: #fff3cd; color: #856404; }
         .status-red { background: #f8d7da; color: #721c24; }
         .status-blue { background: #d1ecf1; color: #0c5460; }
 
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 200;
-        }
-        .modal-content {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 24px;
-            width: 600px;
-            max-width: 95%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 200; }
+        .modal-content { background: var(--card-bg); border-radius: var(--radius); padding: 24px; width: 600px; max-width: 95%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .modal-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
 
-        /* Toasts */
-        #toast-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .toast {
-            background: var(--card-bg);
-            color: var(--text-color);
-            padding: 16px;
-            border-radius: var(--radius);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-left: 5px solid var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            animation: slideIn 0.3s ease-out;
-        }
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: var(--card-bg); color: var(--text-color); padding: 16px; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-left: 5px solid var(--primary-color); display: flex; align-items: center; gap: 12px; animation: slideIn 0.3s ease-out; }
         .toast.success { border-left-color: var(--success-color); }
         .toast.error { border-left-color: var(--danger-color); }
         .toast.warning { border-left-color: var(--warning-color); }
         @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
-        /* Tabs */
-        .tabs {
-            display: flex;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-        .tab {
-            padding: 12px 20px;
-            cursor: pointer;
-            font-weight: 600;
-            border-bottom: 2px solid transparent;
-            color: var(--text-muted);
-        }
-        .tab.active {
-            border-bottom-color: var(--primary-color);
-            color: var(--primary-color);
-        }
+        #notif-dropdown { position: absolute; top: 50px; right: 0; width: 350px; }
 
-        /* Forms */
-        .form-group { margin-bottom: 16px; }
-        .form-row { display: flex; gap: 16px; }
-        .form-row .form-group { flex: 1; }
-
-        /* Utilities for responsive grid */
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        @media (max-width: 1024px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
-            .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            .grid-4, .grid-2 { grid-template-columns: 1fr; }
             .sidebar { transform: translateX(-100%); }
             .main-area { margin-left: 0; }
         }
 
-        /* Onboarding checklist */
+        #login-screen { background: #1e2a3a; z-index: 9999; }
+        .login-box { width: 400px; text-align: center; background: var(--card-bg); border-radius: 16px; padding: 40px 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .text-left { text-align: left; }
+        
+        .pipeline-column { flex: 1; min-width: 280px; background: var(--bg-color); padding: 16px; border-radius: var(--radius); }
         .checklist-item { display: flex; gap: 16px; margin-bottom: 12px; align-items: center; }
-        .checklist-item input { width: auto; }
     </style>
 </head>
-<body class="">
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="modal-overlay">
+        <div class="login-box">
+            <h2 style="margin-bottom: 30px; color: var(--text-color);">FlowBridge Operations</h2>
+            <div class="form-group text-left">
+                <label>Email</label>
+                <input type="email" id="login-email" value="admin@flowbridge-demo.com">
+            </div>
+            <div class="form-group text-left">
+                <label>Password</label>
+                <input type="password" id="login-password" value="Admin123!">
+            </div>
+            <div class="flex between mt-16 mb-16">
+                <label><input type="checkbox" id="remember-me"> Remember me</label>
+                <a href="#" onclick="showToast('Password reset link sent (Demo)', 'info'); return false;">Forgot Password?</a>
+            </div>
+            <button class="btn btn-success width-full" onclick="handleLogin()">Login to Hub</button>
+            <p class="muted text-sm mt-16" style="color: var(--text-muted);">Demo Account: admin@flowbridge-demo.com / Admin123!</p>
+        </div>
+    </div>
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -353,22 +155,21 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2c-1.6 0-3 .9-3.9 2.2C8.7 3.3 7.7 2.8 6.6 2.8 3.7 2.8 1.5 5 1.5 7.9v6.2c0 3.2 2.6 5.8 5.8 5.8 3.2 0 5.8-2.6 5.8-5.8 0-1.8-.8-3.5-2.2-4.7C9.4 5.9 9.6 3.8 13.5 2zm6.2 6.3c-.6 0-1.2.2-1.8.7-3 2.7-3.1 7.2-.4 10.1.3.3.5.5.8.6-.3 1.2-1.2 2.3-2.7 2.4H6.5c-3.2 0-5.8-2.6-5.8-5.8V5.6C.7 4.1 2.1 3.5 2.4 3.4c.3-.1 1.5-.5 2.4.6C6.4 6.1 7.6 8.5 10.2 8.5c2.7 0 3.9-2.4 5.3-4.7.5-.9 1-1.8 2-2.2h.2c1.2 0 2.2.9 2.5 2.1.1.5.2 1 .2 1.4-.1.9-.4 1.7-.7 2.2z"/></svg>
             <span>FlowBridge</span>
         </div>
-        
         <nav class="nav-menu">
-            <a class="nav-item active" data-page="dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span class="label">Dashboard</span></a>
-            <a class="nav-item" data-page="customers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="label">Customers</span></a>
-            <a class="nav-item" data-page="pipeline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg><span class="label">Pipeline</span></a>
-            <a class="nav-item" data-page="conversations"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="label">Conversations</span></a>
-            <a class="nav-item" data-page="sms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4V6a2 2 0 0 1 2-2z"></path></svg><span class="label">SMS Inbox</span></a>
-            <a class="nav-item" data-page="orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"></rect><path d="M1 10h22"></path></svg><span class="label">Orders</span></a>
-            <a class="nav-item" data-page="supplier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2z"></path><path d="M2 16v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2"></path></svg><span class="label">Supplier Tracking</span></a>
-            <a class="nav-item" data-page="delay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span class="label">Delay Center</span></a>
-            <a class="nav-item" data-page="automations"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="label">Automations</span></a>
-            <a class="nav-item" data-page="tasks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span class="label">Tasks</span></a>
-            <a class="nav-item" data-page="reports"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-4"></path><path d="M3 20h18"></path></svg><span class="label">Reports</span></a>
-            <a class="nav-item" data-page="team"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="label">Team</span></a>
-            <a class="nav-item" data-page="docs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span class="label">Docs</span></a>
-            <a class="nav-item" data-page="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="label">Settings</span></a>
+            <a class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span class="label">Dashboard</span></a>
+            <a class="nav-item" data-page="customers" onclick="navigateTo('customers')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="label">Customers</span></a>
+            <a class="nav-item" data-page="pipeline" onclick="navigateTo('pipeline')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg><span class="label">Pipeline</span></a>
+            <a class="nav-item" data-page="conversations" onclick="navigateTo('conversations')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="label">Conversations</span></a>
+            <a class="nav-item" data-page="sms" onclick="navigateTo('sms')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4V6a2 2 0 0 1 2-2z"></path></svg><span class="label">SMS Inbox</span></a>
+            <a class="nav-item" data-page="orders" onclick="navigateTo('orders')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"></rect><path d="M1 10h22"></path></svg><span class="label">Orders</span></a>
+            <a class="nav-item" data-page="supplier" onclick="navigateTo('supplier')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2z"></path><path d="M2 16v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2"></path></svg><span class="label">Supplier Tracking</span></a>
+            <a class="nav-item" data-page="delay" onclick="navigateTo('delay')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span class="label">Delay Center</span></a>
+            <a class="nav-item" data-page="automations" onclick="navigateTo('automations')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="label">Automations</span></a>
+            <a class="nav-item" data-page="tasks" onclick="navigateTo('tasks')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span class="label">Tasks</span></a>
+            <a class="nav-item" data-page="reports" onclick="navigateTo('reports')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-4"></path><path d="M3 20h18"></path></svg><span class="label">Reports</span></a>
+            <a class="nav-item" data-page="team" onclick="navigateTo('team')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="label">Team</span></a>
+            <a class="nav-item" data-page="docs" onclick="navigateTo('docs')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span class="label">Docs</span></a>
+            <a class="nav-item" data-page="settings" onclick="navigateTo('settings')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="label">Settings</span></a>
         </nav>
     </aside>
 
@@ -377,26 +178,26 @@
         <!-- Topbar -->
         <div class="topbar">
             <div class="left" style="display: flex; align-items: center; gap: 16px;">
-                <button class="btn btn-secondary btn-sm" id="sidebar-toggle">
+                <button class="btn btn-secondary btn-sm" id="sidebar-toggle" onclick="sidebarToggle()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <h1 id="page-title">Dashboard</h1>
             </div>
             <div class="topbar-right">
-                <input type="text" id="global-search" placeholder="Search everything..." style="width: 300px;" />
-                <select id="store-selector">
+                <input type="text" id="global-search" placeholder="Search..." style="width: 250px;" oninput="globalSearch(this.value)" />
+                <select id="store-selector" onchange="filterStores(this.value)">
                     <option value="all">All Stores</option>
                     <option value="northpeak">NorthPeak Living</option>
                     <option value="harbor">Harbor & Pine</option>
                     <option value="willow">WillowCart</option>
                     <option value="urban">UrbanNest Supply</option>
                 </select>
-                <button class="btn btn-secondary" id="run-daily-check-top"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Run Daily Check</button>
-                <div class="notifications" id="notification-bell">
+                <button class="btn btn-secondary" onclick="triggerDelayCheck()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Run Daily Check</button>
+                <div class="notifications" style="position: relative;">
                     <button class="btn btn-secondary btn-icon" onclick="toggleNotifications()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span id="notif-count" class="status-badge status-red" style="position: absolute; top: 2px; right: 2px;">3</span></button>
-                    <div id="notif-dropdown" class="modal-content hidden" style="position: absolute; top: 60px; right: 20px; width: 300px; z-index: 300; padding: 16px;"> 
+                    <div id="notif-dropdown" class="modal-content hidden" style="position: absolute; top: 50px; right: 0;">
                         <h4>Notifications</h4>
-                        <div id="notif-list"></div>
+                        <div id="notif-list"><div class="text-sm">1. Order delayed</div><div class="text-sm">2. Sync failed</div><div class="text-sm">3. Message unread</div></div>
                     </div>
                 </div>
                 <button class="btn btn-secondary btn-icon" onclick="toggleDarkMode()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
@@ -411,30 +212,18 @@
         <div id="dashboard-page" class="page-content">
             <h2 class="mb-16">Good morning, team</h2>
             <div class="grid-4 mb-16">
-                <div class="stat-card">
-                    <div><div class="stat-value">428</div><div class="stat-label">Open Orders</div></div>
-                    <div class="icon-circle">📦</div>
-                </div>
-                <div class="stat-card">
-                    <div><div class="stat-value">37</div><div class="stat-label">Missing Tracking</div></div>
-                    <div class="icon-circle">🚫</div>
-                </div>
-                <div class="stat-card">
-                    <div><div class="stat-value">18</div><div class="stat-label">Shipping Delays</div></div>
-                    <div class="icon-circle">⏳</div>
-                </div>
-                <div class="stat-card">
-                    <div><div class="stat-value">96.8%</div><div class="stat-label">Automation Success</div></div>
-                    <div class="icon-circle">⚙️</div>
-                </div>
+                <div class="stat-card"><div><div class="stat-value">428</div><div class="stat-label">Open Orders</div></div><div class="icon-circle">📦</div></div>
+                <div class="stat-card"><div><div class="stat-value">37</div><div class="stat-label">Missing Tracking</div></div><div class="icon-circle">🚫</div></div>
+                <div class="stat-card"><div><div class="stat-value">18</div><div class="stat-label">Shipping Delays</div></div><div class="icon-circle">⏳</div></div>
+                <div class="stat-card"><div><div class="stat-value">96.8%</div><div class="stat-label">Automation Success</div></div><div class="icon-circle">⚙️</div></div>
             </div>
             
             <div class="grid-2">
                 <div class="card mb-16">
                     <h3 class="mb-16">Orders & Delays (Last 8 Weeks)</h3>
-                    <div style="height: 200px; background: linear-gradient(to bottom, #4a6cf7, transparent); border-radius: 8px; position: relative;">
-                        <div style="position: absolute; left: 10%; bottom: 10%; width: 80%; height: 60%; background: rgba(46,204,113,0.2); border-top: 2px solid #2ecc71;"></div>
-                        <div style="position: absolute; left: 10%; bottom: 10%; width: 80%; height: 30%; background: rgba(231,76,60,0.2); border-top: 2px solid #e74c3c;"></div>
+                    <div style="height: 200px; background: linear-gradient(to bottom, #4a6cf7, transparent); border-radius: 8px; position: relative; padding-top: 15px; text-align: center; color: #fff;">
+                        <div style="background: rgba(46,204,113,0.2); height: 60%; width: 80%; margin-left: 10%; border-top: 2px solid #2ecc71; margin-bottom: 5px;"></div>
+                        <div style="background: rgba(231,76,60,0.2); height: 30%; width: 80%; margin-left: 10%; border-top: 2px solid #e74c3c;"></div>
                     </div>
                 </div>
                 <div class="card mb-16">
@@ -471,37 +260,18 @@
 
         <div id="orders-page" class="page-content hidden">
             <h2 class="mb-16">Order Management</h2>
-            <div class="card mb-16">
+            <div class="card">
                 <div class="flex between mb-16">
                     <div class="flex gap-2">
-                        <input type="text" id="order-search" placeholder="Search orders..." style="width: 250px;" />
-                        <select id="order-status-filter">
-                            <option value="">All Status</option>
-                            <option value="processing">Processing</option>
-                            <option value="shipped">Shipped</option>
-                            <option value="delivered">Delivered</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
+                        <input type="text" placeholder="Search..." style="width: 200px;" oninput="renderOrders()">
+                        <select onchange="renderOrders()"><option>All</option><option>Processing</option><option>Shipped</option></select>
                     </div>
-                    <div class="flex gap-2">
-                        <button class="btn btn-secondary" onclick="exportOrdersCSV()">Export CSV</button>
-                        <button class="btn" onclick="openAddOrderModal()">+ Add Order</button>
-                    </div>
+                    <div><button class="btn" onclick="openAddOrderModal()">+ Add Order</button></div>
                 </div>
                 <table id="orders-table">
-                    <thead>
-                        <tr><th><input type="checkbox" id="select-all-orders"></th><th>Order ID</th><th>Store</th><th>Customer</th><th>Product</th><th>Status</th><th>Tracking</th><th>Date</th></tr>
-                    </thead>
+                    <thead><tr><th>ID</th><th>Store</th><th>Customer</th><th>Status</th><th>Tracking</th><th>Date</th></tr></thead>
                     <tbody></tbody>
                 </table>
-                <div class="flex between mt-16">
-                    <span id="order-table-info" class="muted text-sm">Showing 0 of 0</span>
-                    <div class="flex gap-2">
-                        <button class="btn btn-sm btn-secondary" onclick="changeOrderPage(-1)">Prev</button>
-                        <span id="order-page-indicator" class="muted text-sm">1</span>
-                        <button class="btn btn-sm btn-secondary" onclick="changeOrderPage(1)">Next</button>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -509,119 +279,64 @@
             <h2 class="mb-16">Customer CRM</h2>
             <div class="card">
                 <div class="flex between mb-16">
-                    <input type="text" id="customer-search" placeholder="Search customers..." style="width: 300px;" />
-                    <div class="flex gap-2">
-                        <button class="btn btn-secondary" onclick="detectDuplicates()">Detect Duplicates</button>
-                        <button class="btn" onclick="openAddCustomerModal()">+ Add Customer</button>
-                    </div>
+                    <input type="text" placeholder="Search..." style="width: 250px;" oninput="renderCustomers()">
+                    <button class="btn" onclick="openAddCustomerModal()">+ Add Customer</button>
                 </div>
                 <table id="customers-table">
-                    <thead><tr><th>Name</th><th>Email</th><th>Store</th><th>LTV</th><th>Status</th><th>Tags</th><th>Actions</th></tr></thead>
+                    <thead><tr><th>Name</th><th>Email</th><th>Store</th><th>LTV</th><th>Status</th></tr></thead>
                     <tbody></tbody>
                 </table>
-                <div class="flex between mt-16">
-                    <span id="customer-table-info" class="muted text-sm"></span>
-                    <div class="flex gap-2">
-                        <button class="btn btn-sm btn-secondary" onclick="changeCustomerPage(-1)">Prev</button>
-                        <button class="btn btn-sm btn-secondary" onclick="changeCustomerPage(1)">Next</button>
-                    </div>
-                </div>
             </div>
         </div>
 
         <div id="supplier-page" class="page-content hidden">
-            <h2 class="mb-16">Supplier Tracking Sheet</h2>
-            <div class="flex between mb-16">
-                <div class="flex gap-2">
-                    <button class="btn" onclick="runTrackingSync()">⚡ Run Sync</button>
-                    <button class="btn btn-secondary" onclick="dryRunSync()">Dry Run</button>
-                </div>
-                <div class="flex gap-2">
-                    <button class="btn btn-secondary" onclick="importSupplierCSV()">Import CSV</button>
-                    <button class="btn btn-secondary" onclick="exportSupplierCSV()">Export CSV</button>
-                    <button class="btn" onclick="openAddSupplierModal()">+ Add Row</button>
-                </div>
-            </div>
+            <h2 class="mb-16">Supplier Tracking</h2>
             <div class="card">
+                <div class="flex between mb-16">
+                    <div class="flex gap-2"><button class="btn" onclick="runTrackingSync()">⚡ Run Sync</button><button class="btn btn-secondary" onclick="showToast('Dry run: 0 errors', 'info')">Dry Run</button></div>
+                    <button class="btn btn-secondary" onclick="exportSupplierCSV()">Export CSV</button>
+                </div>
                 <table id="supplier-table">
-                    <thead><tr><th>Order #</th><th>Store</th><th>SKU</th><th>Supplier</th><th>Tracking #</th><th>Status</th><th>Errors</th></tr></thead>
+                    <thead><tr><th>Order #</th><th>Store</th><th>SKU</th><th>Tracking</th><th>Status</th></tr></thead>
                     <tbody></tbody>
                 </table>
             </div>
         </div>
 
-        <!-- Additional placeholder pages for navigation demo -->
         <div id="conversations-page" class="page-content hidden">
-            <h2 class="mb-16">Support Conversations</h2>
-            <div class="card">
-                <div class="flex between mb-16">
-                    <h3>Inbox (12)</h3>
-                    <button class="btn btn-secondary">New Conversation</button>
-                </div>
-                <table id="conversations-table">
-                    <thead><tr><th>Customer</th><th>Subject</th><th>Status</th><th>Priority</th><th>Owner</th></tr></thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+            <h2 class="mb-16">Conversations</h2>
+            <div class="card"><table id="conversations-table"><thead><tr><th>Customer</th><th>Subject</th><th>Status</th><th>Priority</th></tr></thead><tbody></tbody></table></div>
         </div>
 
         <div id="automations-page" class="page-content hidden">
             <h2 class="mb-16">Automation Center</h2>
             <div class="grid-2">
-                <div class="card mb-16">
-                    <div class="flex between"><h3>Supplier Sync</h3><span class="status-badge status-green">Enabled</span></div>
-                    <p>Last run: 5 min ago</p><p>Success: 96.8%</p>
-                    <button class="btn btn-secondary btn-sm mt-16" onclick="showToast('Automation running...', 'info')">Run Manually</button>
-                </div>
-                <div class="card mb-16">
-                    <div class="flex between"><h3>Daily Delay Check</h3><span class="status-badge status-orange">Schedule 8:00 AM</span></div>
-                    <p>Last run: Today 8:00 AM</p><p>Issues found: 12</p>
-                    <button class="btn btn-secondary btn-sm mt-16" onclick="triggerDelayCheck()">Run Now</button>
-                </div>
+                <div class="card"><h3>Supplier Sync</h3><p>Last run: 5 min ago</p><button class="btn btn-secondary btn-sm mt-16" onclick="showToast('Running...', 'info')">Run Manually</button></div>
+                <div class="card"><h3>Daily Delay Check</h3><p>Last run: Today 8:00 AM</p><button class="btn btn-secondary btn-sm mt-16" onclick="triggerDelayCheck()">Run Now</button></div>
             </div>
         </div>
 
         <div id="tasks-page" class="page-content hidden">
             <h2 class="mb-16">Task Management</h2>
             <div class="card">
-                <div class="flex between mb-16">
-                    <h3>My Tasks (12)</h3>
-                    <button class="btn" onclick="openAddTaskModal()">+ New Task</button>
-                </div>
-                <table id="tasks-table">
-                    <thead><tr><th>Title</th><th>Related To</th><th>Priority</th><th>Due Date</th><th>Assigned</th><th>Status</th></tr></thead>
-                    <tbody></tbody>
-                </table>
+                <div class="flex between mb-16"><h3>Team Tasks</h3><button class="btn" onclick="openAddTaskModal()">+ Add Task</button></div>
+                <table id="tasks-table"><thead><tr><th>Title</th><th>Priority</th><th>Assignee</th><th>Status</th></tr></thead><tbody></tbody></table>
             </div>
         </div>
 
         <div id="delay-page" class="page-content hidden">
-            <h2 class="mb-16">Proactive Delay Center</h2>
-            <div class="grid-4 mb-16">
-                <div class="stat-card"><div><div class="stat-value">342</div><div class="stat-label">On Track</div></div><div class="icon-circle" style="background: #d4edda; color: #155724;">✔</div></div>
-                <div class="stat-card"><div><div class="stat-value">41</div><div class="stat-label">Due Soon</div></div><div class="icon-circle" style="background: #fff3cd; color: #856404;">⚠</div></div>
-                <div class="stat-card"><div><div class="stat-value">18</div><div class="stat-label">Overdue</div></div><div class="icon-circle" style="background: #f8d7da; color: #721c24;">🔴</div></div>
-                <div class="stat-card"><div><div class="stat-value">7</div><div class="stat-label">Critical</div></div><div class="icon-circle" style="background: #f8d7da; color: #721c24;">⛔</div></div>
-            </div>
+            <h2 class="mb-16">Delay Center</h2>
             <div class="card">
                 <h3 class="mb-16">Orders Requiring Attention</h3>
-                <table id="delay-table">
-                    <thead><tr><th>Order ID</th><th>Store</th><th>Customer</th><th>Deadline</th><th>Risk</th><th>Recommended Action</th></tr></thead>
-                    <tbody></tbody>
-                </table>
+                <table id="delay-table"><thead><tr><th>Order</th><th>Customer</th><th>Risk</th><th>Action</th></tr></thead><tbody></tbody></table>
             </div>
         </div>
 
         <div id="reports-page" class="page-content hidden">
             <h2 class="mb-16">Reports</h2>
             <div class="card">
-                <h3 class="mb-16">Revenue by Store</h3>
-                <div id="report-revenue-chart" class="flex" style="height: 100px; gap: 20px; align-items: flex-end;">
-                    <div style="flex:1; background: #4a6cf7; height: 80%;"></div>
-                    <div style="flex:1; background: #2ecc71; height: 60%;"></div>
-                    <div style="flex:1; background: #f39c12; height: 40%;"></div>
-                    <div style="flex:1; background: #e74c3c; height: 30%;"></div>
-                </div>
+                <h3>Revenue by Store</h3>
+                <div style="height: 100px; display: flex; gap:20px; align-items:flex-end;"><div style="flex:1;background:#4a6cf7;height:80%"></div><div style="flex:1;background:#2ecc71;height:60%"></div><div style="flex:1;background:#f39c12;height:40%"></div><div style="flex:1;background:#e74c3c;height:30%"></div></div>
                 <button class="btn btn-secondary mt-16" onclick="window.print()">Print / PDF</button>
             </div>
         </div>
@@ -629,117 +344,61 @@
         <div id="settings-page" class="page-content hidden">
             <h2 class="mb-16">Settings</h2>
             <div class="card">
-                <div class="form-group">
-                    <label>Company Name</label>
-                    <input type="text" value="FlowBridge Retail Group">
-                </div>
-                <div class="form-group">
-                    <label>Lead Time Rules</label>
-                    <select><option>5 Business Days</option><option>7 Calendar Days</option></select>
-                </div>
-                <div class="flex gap-2 mt-16">
-                    <button class="btn btn-secondary" onclick="resetAllData()">Reset Dummy Data</button>
-                    <button class="btn btn-secondary" onclick="exportJSON()">Export JSON</button>
-                </div>
+                <div class="form-group"><label>Company Name</label><input type="text" value="FlowBridge Retail Group"></div>
+                <div class="flex gap-2 mt-16"><button class="btn btn-secondary" onclick="resetAllData()">Reset Dummy Data</button><button class="btn btn-secondary" onclick="exportJSON()">Export JSON</button></div>
             </div>
         </div>
 
         <div id="team-page" class="page-content hidden">
             <h2 class="mb-16">Team Management</h2>
-            <div class="card">
-                <table id="team-table">
-                    <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Stores</th><th>Status</th></tr></thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+            <div class="card"><table id="team-table"><thead><tr><th>Name</th><th>Role</th><th>Email</th></tr></thead><tbody></tbody></table></div>
         </div>
 
         <div id="docs-page" class="page-content hidden">
-            <h2 class="mb-16">Documentation & Onboarding</h2>
+            <h2 class="mb-16">Onboarding Checklist</h2>
             <div class="card">
-                <h3>Interactive Onboarding Checklist</h3>
-                <div id="onboarding-checklist" class="mt-16">
-                    <div class="checklist-item"><input type="checkbox" id="ob1"><label for="ob1">Review connected stores</label></div>
-                    <div class="checklist-item"><input type="checkbox" id="ob2"><label for="ob2">Review team members</label></div>
-                    <div class="checklist-item"><input type="checkbox" id="ob3"><label for="ob3">Test a supplier row</label></div>
-                    <div class="checklist-item"><input type="checkbox" id="ob4"><label for="ob4">Run tracking sync</label></div>
-                    <div class="checklist-item"><input type="checkbox" id="ob5"><label for="ob5">Run daily delay check</label></div>
-                    <div class="checklist-item"><input type="checkbox" id="ob6"><label for="ob6">Complete a support task</label></div>
-                </div>
+                <div class="checklist-item"><input type="checkbox"><label>Review connected stores</label></div>
+                <div class="checklist-item"><input type="checkbox"><label>Review team members</label></div>
+                <div class="checklist-item"><input type="checkbox"><label>Run tracking sync</label></div>
             </div>
         </div>
 
         <div id="pipeline-page" class="page-content hidden">
             <h2 class="mb-16">Sales Pipeline</h2>
-            <div class="card">
-                <h3 class="mb-16">Opportunities ($120,000)</h3>
-                <div class="flex gap-2" style="overflow-x: auto;">
-                    <div style="background: var(--bg-color); padding: 16px; border-radius: var(--radius); min-width: 300px;">
-                        <h4>New Lead (3)</h4>
-                    </div>
-                    <div style="background: var(--bg-color); padding: 16px; border-radius: var(--radius); min-width: 300px;">
-                        <h4>Contacted (2)</h4>
-                    </div>
-                    <div style="background: var(--bg-color); padding: 16px; border-radius: var(--radius); min-width: 300px;">
-                        <h4>Qualified (1)</h4>
-                    </div>
-                </div>
+            <div class="card flex gap-2">
+                <div class="pipeline-column"><h4>New Lead (3)</h4></div>
+                <div class="pipeline-column"><h4>Contacted (2)</h4></div>
+                <div class="pipeline-column"><h4>Qualified (1)</h4></div>
             </div>
         </div>
 
         <div id="sms-page" class="page-content hidden">
             <h2 class="mb-16">SMS Inbox</h2>
-            <div class="card">
-                <h3>10 Conversations</h3>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Login Modal -->
-    <div id="login-screen" class="modal-overlay" style="background: #1e2a3a; z-index: 9999;">
-        <div class="modal-content" style="width: 400px; text-align: center;">
-            <h2 style="margin-bottom: 30px;">FlowBridge Operations</h2>
-            <div class="form-group text-left">
-                <label>Email</label>
-                <input type="email" id="login-email" value="admin@flowbridge-demo.com">
-            </div>
-            <div class="form-group text-left">
-                <label>Password</label>
-                <input type="password" id="login-password" value="Admin123!">
-            </div>
-            <div class="flex between mt-16 mb-16">
-                <label><input type="checkbox" id="remember-me"> Remember me</label>
-                <a href="#" onclick="showToast('Password reset link sent (Demo)', 'info'); return false;">Forgot Password?</a>
-            </div>
-            <button class="btn btn-success width-full" onclick="handleLogin()">Login to Hub</button>
-            <p class="muted text-sm mt-16">Demo Account: admin@flowbridge-demo.com / Admin123!</p>
+            <div class="card"><h3>10 Conversations</h3></div>
         </div>
     </div>
 
     <!-- Modals -->
     <div id="generic-modal" class="modal-overlay hidden">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-title">Generic Title</h3>
-                <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
-            </div>
+            <div class="modal-header"><h3 id="modal-title">Generic</h3><button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button></div>
             <div id="modal-body"></div>
         </div>
     </div>
 
-    <!-- Toast Container -->
     <div id="toast-container"></div>
 
     <script>
-        // --- State Management (localStorage) ---
-        const saveState = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-        const loadState = (key, fallback) => {
-            const data = localStorage.getItem(key);
-            return data ? JSON.parse(data) : fallback;
-        };
+        // --- Global State & Functions ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
 
-        // --- Dummy Data Generation ---
         const stores = [
             {id: 'northpeak', name: 'NorthPeak Living', color: '#1e3a8a'},
             {id: 'harbor', name: 'Harbor & Pine', color: '#2ecc71'},
@@ -748,548 +407,327 @@
         ];
 
         const teamMembers = [
-            {id: 'emma', name: 'Emma Reed', role: 'Admin', email: 'emma@flowbridge.com'},
-            {id: 'marcus', name: 'Marcus Lee', role: 'Sales', email: 'marcus@flowbridge.com'},
-            {id: 'olivia', name: 'Olivia Grant', role: 'Sales', email: 'olivia@flowbridge.com'},
-            {id: 'sophia', name: 'Sophia Turner', role: 'Support', email: 'sophia@flowbridge.com'},
-            {id: 'daniel', name: 'Daniel Brooks', role: 'Support', email: 'daniel@flowbridge.com'},
-            {id: 'mia', name: 'Mia Carter', role: 'Support', email: 'mia@flowbridge.com'}
+            {id: 'emma', name: 'Emma Reed', role: 'Admin'},
+            {id: 'marcus', name: 'Marcus Lee', role: 'Sales'},
+            {id: 'sophia', name: 'Sophia Turner', role: 'Support'}
         ];
 
-        const generateData = () => {
-            const customers = [];
-            const cNames = ['Ava Wilson','Liam Johnson','Noah Smith','Emma Jones','Oliver Brown','Elijah Davis','William Miller','James Moore','Benjamin Taylor','Lucas Anderson','Henry Thomas','Jack Jackson','Leo White','Theodore Harris','Mateo Martin','Sebastian Thompson','Ethan Garcia','Samuel Martinez','Owen Robinson','Mason Clark'];
-            for (let i=0; i<20; i++) {
-                customers.push({
-                    id: `cus_${i+1}`,
-                    name: cNames[i],
-                    email: `${cNames[i].split(' ')[0].toLowerCase()}@example.com`,
-                    phone: `(555) 01${i}0-${1000+i}`,
-                    store: stores[i%4].id,
-                    ltv: 1200 + i*100,
-                    status: i%3 === 0 ? 'Active' : 'Pending',
-                    tags: i%2 === 0 ? ['VIP'] : [],
-                    createdAt: '2023-01-15'
-                });
-            }
-            
-            const orders = [];
-            const products = ['Outdoor Camping Chair', 'Hiking Backpack', 'Trail Running Shoes', 'Fleece Jacket'];
-            const suppliers = ['Summit Supplies', 'GreenLine Goods', 'Coastal Wholesale', 'Metro Fulfillment'];
-            for (let i=0; i<35; i++) {
-                const c = customers[i % customers.length];
-                orders.push({
-                    id: `ord_${1000+i}`,
-                    shopifyId: `#NP-${1000+i}`,
-                    store: stores[i%4].id,
-                    customer: c.id,
-                    product: products[i%4],
-                    sku: `SKU-${i%10}`,
-                    qty: (i%3) + 1,
-                    date: `2024-05-${String((i%28)+1).padStart(2,'0')}`,
-                    supplier: suppliers[i%4],
-                    status: i%5 === 0 ? 'processing' : (i%5 === 1 ? 'shipped' : (i%5 === 2 ? 'delivered' : 'cancelled')),
-                    tracking: i%2 === 0 ? `TRK${1000+i*2}` : '',
-                    carrier: 'USPS',
-                    risk: i%6 === 0 ? 'critical' : (i%3 === 0 ? 'warning' : 'healthy'),
-                    owner: teamMembers[i%6].id
-                });
-            }
-
-            const supplierRows = [];
-            for (let i=0; i<15; i++) {
-                const o = orders[i % orders.length];
-                supplierRows.push({
-                    id: `sup_${i+1}`,
-                    orderId: o.shopifyId,
-                    store: o.store,
-                    sku: o.sku,
-                    supplier: o.supplier,
-                    tracking: i%3 === 0 ? `SUP_TRK_${100+i}` : '',
-                    status: i%4 === 0 ? 'Failed' : 'Synced',
-                    error: i%4 === 0 ? 'SKU Mismatch' : ''
-                });
-            }
-
-            const conversations = [];
-            for (let i=0; i<12; i++) {
-                const c = customers[i % customers.length];
-                conversations.push({
-                    id: `con_${i+1}`,
-                    customer: c.id,
-                    subject: `Support ticket #${100+i*2}`,
-                    status: i%3 === 0 ? 'Open' : 'Pending',
-                    priority: i%4 === 0 ? 'High' : 'Normal',
-                    owner: teamMembers[(i%4)+3].id,
-                    messages: [{sender: 'customer', text: 'Where is my order?', time: '10:00 AM'}, {sender: 'agent', text: 'We are checking with the carrier.', time: '10:05 AM'}]
-                });
-            }
-
-            const tasks = [];
-            for (let i=0; i<12; i++) {
-                const o = orders[i % orders.length];
-                tasks.push({
-                    id: `task_${i+1}`,
-                    title: `Contact supplier for ${o.shopifyId}`,
-                    related: o.id,
-                    priority: i%4 === 0 ? 'High' : 'Normal',
-                    due: `2024-05-${String(20 - (i%5)).padStart(2,'0')}`,
-                    assigned: teamMembers[(i%6)].id,
-                    status: i%3 === 0 ? 'Completed' : 'Pending'
-                });
-            }
-
-            const opportunities = [];
-            for (let i=0; i<10; i++) {
-                const c = customers[i % customers.length];
-                opportunities.push({
-                    id: `opp_${i+1}`,
-                    customer: c.id,
-                    value: 500 + i*250,
-                    stage: ['New Lead','Contacted','Qualified','Proposal Sent','Won','Lost'][i%6],
-                    owner: teamMembers[1 + i%2].id,
-                    nextFollowUp: `2024-05-${String(10 + i).padStart(2,'0')}`
-                });
-            }
-
-            return { customers, orders, supplierRows, conversations, tasks, opportunities };
+        // Dummy Data
+        let appState = {
+            customers: [
+                {id:'c1', name:'Ava Wilson', email:'ava@example.com', store:'northpeak', ltv: 3500, status:'Active'},
+                {id:'c2', name:'Liam Johnson', email:'liam@example.com', store:'harbor', ltv: 1200, status:'Active'},
+                {id:'c3', name:'Noah Smith', email:'noah@example.com', store:'willow', ltv: 800, status:'Pending'},
+                {id:'c4', name:'Emma Jones', email:'emma.j@example.com', store:'urban', ltv: 2100, status:'Active'},
+                {id:'c5', name:'Oliver Brown', email:'oliver@example.com', store:'northpeak', ltv: 500, status:'Pending'}
+            ],
+            orders: [
+                {id:'#NP-1001', store:'northpeak', customer:'Ava Wilson', status:'processing', tracking:'TRK100', date:'2024-05-10'},
+                {id:'#HP-1002', store:'harbor', customer:'Liam Johnson', status:'shipped', tracking:'TRK101', date:'2024-05-11'},
+                {id:'#WC-1003', store:'willow', customer:'Noah Smith', status:'processing', tracking:'', date:'2024-05-12'},
+                {id:'#UN-1004', store:'urban', customer:'Emma Jones', status:'delivered', tracking:'TRK102', date:'2024-05-13'},
+                {id:'#NP-1005', store:'northpeak', customer:'Oliver Brown', status:'cancelled', tracking:'', date:'2024-05-14'}
+            ],
+            supplierRows: [
+                {id:'s1', orderId:'#NP-1001', store:'northpeak', sku:'SKU-1', tracking:'TRK100', status:'Synced'},
+                {id:'s2', orderId:'#WC-1003', store:'willow', sku:'SKU-2', tracking:'', status:'Failed', error:'SKU Mismatch'}
+            ],
+            conversations: [
+                {id:'con1', customer:'Ava Wilson', subject:'Where is my order?', status:'Open', priority:'High'},
+                {id:'con2', customer:'Liam Johnson', subject:'Refund request', status:'Pending', priority:'Normal'}
+            ],
+            tasks: [
+                {id:'t1', title:'Contact supplier', related:'#NP-1001', priority:'High', assigned:'Emma Reed', status:'Pending'},
+                {id:'t2', title:'Follow up on lead', related:'#WC-1003', priority:'Normal', assigned:'Marcus Lee', status:'Completed'}
+            ],
+            opportunities: [] 
         };
 
-        const defaultState = generateData();
-        
-        // Initialize State
-        let appState = loadState('flowbridge_state', defaultState);
-        const persistState = () => saveState('flowbridge_state', appState);
-
-        // Current session
-        let currentUser = loadState('flowbridge_user', null);
-        let currentPage = 'dashboard';
-        let currentStoreFilter = 'all';
+        let currentUser = null;
+        let currentFilter = 'all';
         let notifCount = 3;
 
-        // --- UI Functions ---
-        const showToast = (message, type = 'info') => {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            toast.innerHTML = `${message} <span style="margin-left:auto; cursor:pointer;" onclick="this.parentElement.remove()">✕</span>`;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 4000);
-        };
-
-        const navigateTo = (page) => {
-            currentPage = page;
-            document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
-            const target = document.getElementById(`${page}-page`);
-            if (target) target.classList.remove('hidden');
-            document.getElementById('page-title').innerText = page.charAt(0).toUpperCase() + page.slice(1).replace(/-/g, ' ');
+        // --- Core Logics ---
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
             
-            // Update sidebar active
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            const sidebarItem = document.querySelector(`.nav-item[data-page="${page}"]`);
-            if (sidebarItem) sidebarItem.classList.add('active');
-            
-            if (page === 'orders') renderOrders();
-            if (page === 'customers') renderCustomers();
-            if (page === 'supplier') renderSupplierRows();
-            if (page === 'tasks') renderTasks();
-            if (page === 'team') renderTeam();
-            if (page === 'delay') renderDelayCenter();
-        };
+            if (email === 'admin@flowbridge-demo.com' && pass === 'Admin123!') {
+                currentUser = { name: 'Emma Reed', role: 'Admin' };
+                localStorage.setItem('flowbridge_user', JSON.stringify(currentUser));
+                
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('current-user-name').innerText = currentUser.name;
+                
+                showToast('Welcome back, Emma!', 'success');
+                navigateTo('dashboard'); // Ensure dashboard renders
+            } else {
+                showToast('Invalid credentials. Try admin@flowbridge-demo.com / Admin123!', 'error');
+            }
+        }
 
-        const toggleDarkMode = () => document.body.classList.toggle('dark-mode');
-        
-        const logout = () => {
+        function logout() {
             localStorage.removeItem('flowbridge_user');
             currentUser = null;
             document.getElementById('login-screen').classList.remove('hidden');
-            showToast('Logged out successfully', 'info');
-        };
+            showToast('Logged out', 'info');
+        }
 
-        const handleLogin = () => {
-            const email = document.getElementById('login-email').value;
-            const pass = document.getElementById('login-password').value;
-            if (email === 'admin@flowbridge-demo.com' && pass === 'Admin123!') {
-                currentUser = {id: 'emma', name: 'Emma Reed', role: 'Admin'};
-                persistState();
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('current-user-name').innerText = currentUser.name;
-                showToast('Welcome, Emma!', 'success');
-            } else {
-                showToast('Invalid credentials, try demo login', 'error');
-            }
-        };
+        function navigateTo(page) {
+            if (!currentUser) return; // Prevent navigation if not logged in
 
-        const toggleNotifications = () => {
-            const dropdown = document.getElementById('notif-dropdown');
-            dropdown.classList.toggle('hidden');
-        };
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+            // Show page
+            const target = document.getElementById(`${page}-page`);
+            if(target) target.classList.remove('hidden');
+            
+            // Update title
+            document.getElementById('page-title').innerText = page.charAt(0).toUpperCase() + page.slice(1);
+            
+            // Update sidebar active state
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const sidebarItem = document.querySelector(`.nav-item[data-page="${page}"]`);
+            if (sidebarItem) sidebarItem.classList.add('active');
 
-        const sidebarToggle = () => document.body.classList.toggle('sidebar-collapsed');
+            // Render data for specific pages
+            if (page === 'dashboard') renderDashboardStats();
+            if (page === 'orders') renderOrders();
+            if (page === 'customers') renderCustomers();
+            if (page === 'supplier') renderSupplierRows();
+            if (page === 'conversations') renderConversations();
+            if (page === 'tasks') renderTasks();
+            if (page === 'delay') renderDelayCenter();
+            if (page === 'team') renderTeam();
+        }
 
         // --- Render Functions ---
-        const renderOrders = () => {
+        function renderDashboardStats() {
+            // Simply populate dummy stats if empty
+            document.querySelector('#dashboard-page .stat-card .stat-value').innerText = "428";
+        }
+
+        function renderOrders() {
             const tbody = document.querySelector('#orders-table tbody');
             let orders = appState.orders;
-            if (currentStoreFilter !== 'all') orders = orders.filter(o => o.store === currentStoreFilter);
-            const search = document.getElementById('order-search').value.toLowerCase();
-            if (search) orders = orders.filter(o => o.customer.toLowerCase().includes(search) || o.shopifyId.toLowerCase().includes(search));
+            if (currentFilter !== 'all') orders = orders.filter(o => o.store === currentFilter);
             tbody.innerHTML = '';
-            orders.slice(0, 15).forEach(o => {
-                const c = appState.customers.find(x => x.id === o.customer);
+            orders.forEach(o => {
                 const store = stores.find(s => s.id === o.store);
-                const statusClass = o.status === 'delivered' ? 'status-green' : (o.status === 'cancelled' ? 'status-red' : 'status-blue');
-                tbody.innerHTML += `
-                    <tr>
-                        <td><input type="checkbox"></td>
-                        <td><strong>${o.shopifyId}</strong></td>
-                        <td><span style="color:${store.color}">●</span> ${store.name}</td>
-                        <td>${c ? c.name : 'Unknown'}</td>
-                        <td>${o.product}</td>
-                        <td><span class="status-badge ${statusClass}">${o.status}</span></td>
-                        <td>${o.tracking || '<span class="status-badge status-orange">Missing</span>'}</td>
-                        <td>${o.date}</td>
-                    </tr>
-                `;
+                const statusClass = o.status === 'delivered' ? 'status-green' : (o.status === 'cancelled' ? 'status-red' : 'status-orange');
+                tbody.innerHTML += `<tr>
+                    <td>${o.id}</td>
+                    <td><span style="color:${store.color}">●</span> ${store.name}</td>
+                    <td>${o.customer}</td>
+                    <td><span class="status-badge ${statusClass}">${o.status}</span></td>
+                    <td>${o.tracking || '<span class="status-badge status-orange">Missing</span>'}</td>
+                    <td>${o.date}</td>
+                </tr>`;
             });
-            document.getElementById('order-table-info').innerText = `Showing ${orders.length} orders`;
-        };
+        }
 
-        const renderCustomers = () => {
+        function renderCustomers() {
             const tbody = document.querySelector('#customers-table tbody');
             let customers = appState.customers;
-            if (currentStoreFilter !== 'all') customers = customers.filter(c => c.store === currentStoreFilter);
+            if (currentFilter !== 'all') customers = customers.filter(c => c.store === currentFilter);
             tbody.innerHTML = '';
             customers.forEach(c => {
                 const store = stores.find(s => s.id === c.store);
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${c.name}</strong></td>
-                        <td>${c.email}</td>
-                        <td><span style="color:${store.color}">●</span> ${store.name}</td>
-                        <td>$${c.ltv.toLocaleString()}</td>
-                        <td><span class="status-badge ${c.status === 'Active' ? 'status-green' : 'status-orange'}">${c.status}</span></td>
-                        <td>${c.tags.length ? c.tags.join(', ') : '-'}</td>
-                        <td><button class="btn btn-sm btn-secondary" onclick="editCustomer('${c.id}')">Edit</button></td>
-                    </tr>
-                `;
+                tbody.innerHTML += `<tr>
+                    <td>${c.name}</td>
+                    <td>${c.email}</td>
+                    <td><span style="color:${store.color}">●</span> ${store.name}</td>
+                    <td>$${c.ltv}</td>
+                    <td><span class="status-badge ${c.status === 'Active' ? 'status-green' : 'status-orange'}">${c.status}</span></td>
+                </tr>`;
             });
-            document.getElementById('customer-table-info').innerText = `Showing ${customers.length} customers`;
-        };
+        }
 
-        const renderSupplierRows = () => {
+        function renderSupplierRows() {
             const tbody = document.querySelector('#supplier-table tbody');
             let rows = appState.supplierRows;
-            if (currentStoreFilter !== 'all') rows = rows.filter(r => r.store === currentStoreFilter);
+            if (currentFilter !== 'all') rows = rows.filter(r => r.store === currentFilter);
             tbody.innerHTML = '';
             rows.forEach(r => {
                 const store = stores.find(s => s.id === r.store);
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${r.orderId}</td>
-                        <td><span style="color:${store.color}">●</span> ${store.name}</td>
-                        <td>${r.sku}</td>
-                        <td>${r.supplier}</td>
-                        <td>${r.tracking || '<span class="status-badge status-orange">No Tracking</span>'}</td>
-                        <td><span class="status-badge ${r.status === 'Synced' ? 'status-green' : 'status-red'}">${r.status}</span></td>
-                        <td>${r.error || '-'}</td>
-                    </tr>
-                `;
+                tbody.innerHTML += `<tr>
+                    <td>${r.orderId}</td>
+                    <td><span style="color:${store.color}">●</span> ${store.name}</td>
+                    <td>${r.sku}</td>
+                    <td>${r.tracking || '-'}</td>
+                    <td><span class="status-badge ${r.status === 'Synced' ? 'status-green' : 'status-red'}">${r.status}</span></td>
+                </tr>`;
             });
-        };
+        }
 
-        const renderTasks = () => {
-            const tbody = document.querySelector('#tasks-table tbody');
-            let tasks = appState.tasks;
-            if (currentStoreFilter !== 'all') tasks = tasks.filter(t => {
-                const order = appState.orders.find(o => o.id === t.related);
-                return order && order.store === currentStoreFilter;
-            });
+        function renderConversations() {
+            const tbody = document.querySelector('#conversations-table tbody');
             tbody.innerHTML = '';
-            tasks.forEach(t => {
-                const u = teamMembers.find(m => m.id === t.assigned);
-                const priorityClass = t.priority === 'High' ? 'status-red' : 'status-orange';
-                const statusClass = t.status === 'Completed' ? 'status-green' : 'status-blue';
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${t.title}</strong></td>
-                        <td>${t.related}</td>
-                        <td><span class="status-badge ${priorityClass}">${t.priority}</span></td>
-                        <td>${t.due}</td>
-                        <td>${u ? u.name : '-'}</td>
-                        <td><span class="status-badge ${statusClass}">${t.status}</span></td>
-                    </tr>
-                `;
+            appState.conversations.forEach(c => {
+                tbody.innerHTML += `<tr>
+                    <td>${c.customer}</td>
+                    <td>${c.subject}</td>
+                    <td><span class="status-badge ${c.status === 'Open' ? 'status-green' : 'status-orange'}">${c.status}</span></td>
+                    <td><span class="status-badge ${c.priority === 'High' ? 'status-red' : 'status-blue'}">${c.priority}</span></td>
+                </tr>`;
             });
-        };
+        }
 
-        const renderTeam = () => {
+        function renderTasks() {
+            const tbody = document.querySelector('#tasks-table tbody');
+            tbody.innerHTML = '';
+            appState.tasks.forEach(t => {
+                tbody.innerHTML += `<tr>
+                    <td>${t.title}</td>
+                    <td><span class="status-badge ${t.priority === 'High' ? 'status-red' : 'status-orange'}">${t.priority}</span></td>
+                    <td>${t.assigned}</td>
+                    <td><span class="status-badge ${t.status === 'Completed' ? 'status-green' : 'status-blue'}">${t.status}</span></td>
+                </tr>`;
+            });
+        }
+
+        function renderDelayCenter() {
+            const tbody = document.querySelector('#delay-table tbody');
+            tbody.innerHTML = '';
+            appState.orders.filter(o => !o.tracking).forEach(o => {
+                tbody.innerHTML += `<tr>
+                    <td>${o.id}</td>
+                    <td>${o.customer}</td>
+                    <td><span class="status-badge status-red">Critical</span></td>
+                    <td><button class="btn btn-sm btn-secondary" onclick="showToast('Supplier contacted', 'success')">Contact Supplier</button></td>
+                </tr>`;
+            });
+        }
+
+        function renderTeam() {
             const tbody = document.querySelector('#team-table tbody');
             tbody.innerHTML = '';
             teamMembers.forEach(u => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${u.name}</strong></td>
-                        <td>${u.role}</td>
-                        <td>${u.email}</td>
-                        <td>All Stores</td>
-                        <td><span class="status-badge status-green">Active</span></td>
-                    </tr>
-                `;
+                tbody.innerHTML += `<tr><td>${u.name}</td><td>${u.role}</td><td>${u.name.toLowerCase().replace(' ', '.')}@flowbridge.com</td></tr>`;
             });
-        };
+        }
 
-        const renderDelayCenter = () => {
-            const tbody = document.querySelector('#delay-table tbody');
-            let orders = appState.orders.filter(o => o.risk === 'warning' || o.risk === 'critical');
-            if (currentStoreFilter !== 'all') orders = orders.filter(o => o.store === currentStoreFilter);
-            tbody.innerHTML = '';
-            orders.forEach(o => {
-                const c = appState.customers.find(x => x.id === o.customer);
-                const store = stores.find(s => s.id === o.store);
-                const riskClass = o.risk === 'critical' ? 'status-red' : 'status-orange';
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${o.shopifyId}</strong></td>
-                        <td><span style="color:${store.color}">●</span> ${store.name}</td>
-                        <td>${c ? c.name : 'Unknown'}</td>
-                        <td>2024-05-15</td>
-                        <td><span class="status-badge ${riskClass}">${o.risk}</span></td>
-                        <td><button class="btn btn-sm btn-secondary" onclick="showToast('Supplier follow-up created', 'success')">Contact Supplier</button></td>
-                    </tr>
-                `;
-            });
-        };
-
-        // --- Actions ---
-        const openAddCustomerModal = () => {
-            const modal = document.getElementById('generic-modal');
-            document.getElementById('modal-title').innerText = 'Add New Customer';
-            document.getElementById('modal-body').innerHTML = `
-                <div class="form-group"><label>Full Name</label><input type="text" id="new-cust-name"></div>
-                <div class="form-group"><label>Email</label><input type="email" id="new-cust-email"></div>
-                <div class="form-group"><label>Phone</label><input type="tel" id="new-cust-phone"></div>
-                <div class="form-group"><label>Store</label><select id="new-cust-store">${stores.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
-                <div class="flex gap-2 mt-16"><button class="btn" onclick="addCustomer()">Save Customer</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>
-            `;
-            modal.classList.remove('hidden');
-        };
-
-        const addCustomer = () => {
-            const name = document.getElementById('new-cust-name').value;
-            const email = document.getElementById('new-cust-email').value;
-            const phone = document.getElementById('new-cust-phone').value;
-            const store = document.getElementById('new-cust-store').value;
-            if (!name || !email) { showToast('Name and Email required', 'error'); return; }
-            const newCust = { id: `cus_${Date.now()}`, name, email, phone, store, ltv: 0, status: 'Pending', tags: [] };
-            appState.customers.push(newCust);
-            persistState();
-            renderCustomers();
-            closeModal();
-            showToast('Customer added', 'success');
-        };
-
-        const editCustomer = (id) => {
-            const c = appState.customers.find(x => x.id === id);
-            if (!c) return;
-            const modal = document.getElementById('generic-modal');
-            document.getElementById('modal-title').innerText = `Edit ${c.name}`;
-            document.getElementById('modal-body').innerHTML = `
-                <div class="form-group"><label>Name</label><input type="text" id="edit-cust-name" value="${c.name}"></div>
-                <div class="form-group"><label>Email</label><input type="email" id="edit-cust-email" value="${c.email}"></div>
-                <div class="form-group"><label>Phone</label><input type="text" id="edit-cust-phone" value="${c.phone}"></div>
-                <div class="flex gap-2 mt-16"><button class="btn" onclick="saveCustomer('${id}')">Save</button><button class="btn btn-danger" onclick="deleteCustomer('${id}')">Delete</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>
-            `;
-            modal.classList.remove('hidden');
-        };
-
-        const saveCustomer = (id) => {
-            const c = appState.customers.find(x => x.id === id);
-            c.name = document.getElementById('edit-cust-name').value;
-            c.email = document.getElementById('edit-cust-email').value;
-            c.phone = document.getElementById('edit-cust-phone').value;
-            persistState(); renderCustomers(); closeModal(); showToast('Customer updated', 'success');
-        };
-
-        const deleteCustomer = (id) => {
-            if (confirm('Delete customer?')) {
-                appState.customers = appState.customers.filter(x => x.id !== id);
-                persistState(); renderCustomers(); closeModal(); showToast('Customer deleted', 'warning');
-            }
-        };
-
-        const closeModal = () => {
-            document.getElementById('generic-modal').classList.add('hidden');
-        };
-
-        const exportCSV = (data, filename) => {
-            const csv = data.map(row => Object.values(row).join(',')).join('\n');
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = `${filename}.csv`;
-            a.click(); URL.revokeObjectURL(url);
-        };
-
-        const exportOrdersCSV = () => exportCSV(appState.orders, 'orders_export');
-        const exportSupplierCSV = () => exportCSV(appState.supplierRows, 'supplier_export');
-
-        const runTrackingSync = () => {
-            showToast('Starting supplier sync...', 'info');
-            setTimeout(() => {
-                let matched = 0, failed = 0;
-                appState.supplierRows.forEach(r => {
-                    const order = appState.orders.find(o => o.shopifyId === r.orderId && o.store === r.store && o.sku === r.sku);
-                    if (order && r.tracking) {
-                        order.tracking = r.tracking;
-                        order.status = 'shipped';
-                        r.status = 'Synced'; r.error = '';
-                        matched++;
-                    } else {
-                        r.status = 'Failed'; r.error = 'Mismatch';
-                        failed++;
-                    }
-                });
-                persistState(); renderSupplierRows(); renderOrders();
-                showToast(`Sync complete: ${matched} matched, ${failed} failed`, matched > failed ? 'success' : 'error');
-            }, 1500);
-        };
-
-        const dryRunSync = () => showToast('Dry run: 18 records ready to sync, 0 errors', 'info');
-
-        const importSupplierCSV = () => {
-            showToast('CSV import successful (simulated)', 'success');
-            // simulate adding dummy row
-            appState.supplierRows.push({id:'sup_new', orderId:'#NP-2099', store:'northpeak', sku:'SKU-99', supplier:'Test Supplier', tracking:'', status:'Failed', error:'No Tracking'});
-            persistState(); renderSupplierRows();
-        };
-
-        const openAddSupplierModal = () => {
-            const modal = document.getElementById('generic-modal');
-            document.getElementById('modal-title').innerText = 'Add Supplier Row';
-            document.getElementById('modal-body').innerHTML = `
-                <div class="form-group"><label>Order ID</label><input id="sup-order"></div>
-                <div class="form-group"><label>Store</label><select id="sup-store">${stores.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
-                <div class="form-group"><label>SKU</label><input id="sup-sku"></div>
-                <div class="flex gap-2 mt-16"><button class="btn" onclick="addSupplierRow()">Add Row</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>
-            `;
-            modal.classList.remove('hidden');
-        };
-
-        const addSupplierRow = () => {
-            appState.supplierRows.push({
-                id: `sup_${Date.now()}`,
-                orderId: document.getElementById('sup-order').value,
-                store: document.getElementById('sup-store').value,
-                sku: document.getElementById('sup-sku').value,
-                supplier: 'Manual Entry',
-                tracking: '', status: 'Failed', error: 'No Tracking'
-            });
-            persistState(); renderSupplierRows(); closeModal(); showToast('Row added', 'success');
-        };
-
-        const detectDuplicates = () => showToast('1 potential duplicate found: Ava Wilson (emails match)', 'warning');
-
-        const openAddOrderModal = () => {
-            const modal = document.getElementById('generic-modal');
-            document.getElementById('modal-title').innerText = 'Create New Order';
-            document.getElementById('modal-body').innerHTML = `
-                <div class="form-row">
-                    <div class="form-group"><label>Customer</label><select id="new-order-customer">${appState.customers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
-                    <div class="form-group"><label>Store</label><select id="new-order-store">${stores.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Product</label><input id="new-order-product"></div>
-                    <div class="form-group"><label>SKU</label><input id="new-order-sku"></div>
-                </div>
-                <div class="flex gap-2 mt-16"><button class="btn" onclick="createOrder()">Create Order</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>
-            `;
-            modal.classList.remove('hidden');
-        };
-
-        const createOrder = () => {
-            const customerId = document.getElementById('new-order-customer').value;
-            const store = document.getElementById('new-order-store').value;
-            const product = document.getElementById('new-order-product').value;
-            const sku = document.getElementById('new-order-sku').value;
-            appState.orders.unshift({
-                id: `ord_${Date.now()}`, shopifyId: `#NEW-${1000+appState.orders.length}`, store, customer: customerId,
-                product, sku, qty: 1, date: new Date().toISOString().split('T')[0],
-                supplier: 'Summit Supplies', status: 'processing', tracking: '', carrier: '', risk: 'healthy',
-                owner: 'emma'
-            });
-            persistState(); renderOrders(); closeModal(); showToast('Order created', 'success');
-        };
-
-        const openAddTaskModal = () => {
-            const modal = document.getElementById('generic-modal');
-            document.getElementById('modal-title').innerText = 'Create Task';
-            document.getElementById('modal-body').innerHTML = `
-                <div class="form-group"><label>Title</label><input id="task-title"></div>
-                <div class="form-group"><label>Priority</label><select id="task-priority"><option>High</option><option>Medium</option><option>Low</option></select></div>
-                <div class="form-group"><label>Assign To</label><select id="task-assignee">${teamMembers.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select></div>
-                <div class="flex gap-2 mt-16"><button class="btn" onclick="addTask()">Save Task</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>
-            `;
-            modal.classList.remove('hidden');
-        };
-
-        const addTask = () => {
-            appState.tasks.unshift({
-                id: `task_${Date.now()}`,
-                title: document.getElementById('task-title').value,
-                related: 'Manual',
-                priority: document.getElementById('task-priority').value,
-                due: new Date().toISOString().split('T')[0],
-                assigned: document.getElementById('task-assignee').value,
-                status: 'Pending'
-            });
-            persistState(); renderTasks(); closeModal(); showToast('Task created', 'success');
-        };
-
-        const triggerDelayCheck = () => {
+        // --- Action Functions ---
+        function sidebarToggle() { document.body.classList.toggle('sidebar-collapsed'); }
+        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+        
+        function triggerDelayCheck() {
             showToast('Daily check running...', 'info');
-            setTimeout(() => {
-                showToast('Check complete: 18 orders need attention', 'warning');
-            }, 1200);
-        };
+            setTimeout(() => showToast('18 orders need attention', 'warning'), 1200);
+        }
 
-        const resetAllData = () => {
-            if (confirm('Reset ALL data to defaults?')) {
-                localStorage.removeItem('flowbridge_state');
+        function filterStores(val) { 
+            currentFilter = val; 
+            renderOrders(); renderCustomers(); renderSupplierRows(); renderDelayCenter();
+            showToast(`Filter set to ${stores.find(s=>s.id===val)?.name || 'All Stores'}`, 'info');
+        }
+
+        function globalSearch(term) {
+            if (term) showToast(`Searching for '${term}'...`, 'info');
+        }
+
+        function toggleNotifications() {
+            document.getElementById('notif-dropdown').classList.toggle('hidden');
+        }
+
+        // Export / Import
+        function exportCSV(data, filename) {
+            const csv = data.map(row => Object.values(row).join(',')).join('\n');
+            const blob = new Blob([csv], {type: 'text/csv'});
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${filename}.csv`; a.click();
+        }
+        function exportSupplierCSV() { exportCSV(appState.supplierRows, 'supplier'); }
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(appState)], {type: 'application/json'});
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'backup.json'; a.click();
+        }
+
+        // Sync Simulation
+        function runTrackingSync() {
+            showToast('Starting sync...', 'info');
+            setTimeout(() => {
+                appState.supplierRows.forEach(r => r.status = 'Synced');
+                renderSupplierRows();
+                showToast('Sync complete: 2 rows updated', 'success');
+            }, 1500);
+        }
+
+        function resetAllData() {
+            if(confirm('Reset all local data?')) {
+                localStorage.clear();
                 location.reload();
             }
-        };
+        }
 
-        const exportJSON = () => {
-            const blob = new Blob([JSON.stringify(appState, null, 2)], {type: 'application/json'});
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'flowbridge_backup.json'; a.click();
-            URL.revokeObjectURL(url);
-        };
+        // Modals
+        function closeModal() { document.getElementById('generic-modal').classList.add('hidden'); }
 
-        // Global Event Listeners
-        document.getElementById('sidebar-toggle').onclick = sidebarToggle;
-        document.getElementById('store-selector').onchange = (e) => {
-            currentStoreFilter = e.target.value;
-            renderOrders(); renderCustomers(); renderSupplierRows(); renderTasks();
-            showToast(`Filter set to ${stores.find(s=>s.id===currentStoreFilter)?.name || 'All Stores'}`, 'info');
-        };
-        
-        document.getElementById('order-search').addEventListener('input', renderOrders);
-        document.getElementById('customer-search').addEventListener('input', renderCustomers);
+        function openAddCustomerModal() {
+            document.getElementById('modal-title').innerText = 'Add Customer';
+            document.getElementById('modal-body').innerHTML = `
+                <input type="text" id="new-c-name" placeholder="Name"><br><br>
+                <input type="email" id="new-c-email" placeholder="Email"><br><br>
+                <button class="btn" onclick="addCustomerModal()">Add</button>`;
+            document.getElementById('generic-modal').classList.remove('hidden');
+        }
+        function addCustomerModal() {
+            const name = document.getElementById('new-c-name').value;
+            const email = document.getElementById('new-c-email').value;
+            if(name && email) {
+                appState.customers.push({id:'c'+Date.now(), name, email, store:'northpeak', ltv:0, status:'Pending'});
+                renderCustomers(); closeModal();
+                showToast('Customer added', 'success');
+            } else showToast('Name and Email required', 'error');
+        }
 
-        // Initialize
-        (function init() {
-            if (!currentUser) {
-                document.getElementById('login-screen').classList.remove('hidden');
-            } else {
+        function openAddOrderModal() {
+            document.getElementById('modal-title').innerText = 'Create Order';
+            document.getElementById('modal-body').innerHTML = `
+                <input type="text" id="new-o-cust" placeholder="Customer Name"><br><br>
+                <input type="text" id="new-o-prod" placeholder="Product"><br><br>
+                <button class="btn" onclick="addOrderModal()">Create</button>`;
+            document.getElementById('generic-modal').classList.remove('hidden');
+        }
+        function addOrderModal() {
+            const cust = document.getElementById('new-o-cust').value;
+            if(cust) {
+                appState.orders.unshift({id:'#NEW-'+Date.now(), store:'northpeak', customer:cust, status:'processing', tracking:'', date:new Date().toISOString().split('T')[0]});
+                renderOrders(); closeModal();
+                showToast('Order created', 'success');
+            } else showToast('Customer required', 'error');
+        }
+
+        function openAddTaskModal() {
+            document.getElementById('modal-title').innerText = 'Create Task';
+            document.getElementById('modal-body').innerHTML = `
+                <input type="text" id="new-t-task" placeholder="Task Title"><br><br>
+                <button class="btn" onclick="addTaskModal()">Create Task</button>`;
+            document.getElementById('generic-modal').classList.remove('hidden');
+        }
+        function addTaskModal() {
+            const title = document.getElementById('new-t-task').value;
+            if(title) {
+                appState.tasks.push({id:'t'+Date.now(), title, related:'-', priority:'Normal', assigned:'Unassigned', status:'Pending'});
+                renderTasks(); closeModal();
+                showToast('Task created', 'success');
+            } else showToast('Title required', 'error');
+        }
+
+        // --- Initialization ---
+        window.onload = function() {
+            const savedUser = localStorage.getItem('flowbridge_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('current-user-name').innerText = currentUser.name;
+                navigateTo('dashboard');
+            } else {
+                // Ensure data is rendered even if not logged in (so UI exists when logged in)
+                navigateTo('dashboard');
+                // Force login screen to show
+                document.getElementById('login-screen').classList.remove('hidden');
             }
-            navigateTo('dashboard');
-            renderOrders(); renderCustomers(); renderSupplierRows(); renderTasks(); renderTeam(); renderDelayCenter();
-        })();
+        };
     </script>
 </body>
 </html>
